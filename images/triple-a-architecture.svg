@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">How the Authoring Accelerator Agent works</title>
+<desc id="d">A customer utterance goes into a Python pre-filter, which classifies intent, extracts form numbers, routes to topic groups and scores articles, passing the top 10 on. Claude Code receives the system prompt, the 10 articles and the question, and returns a response, citations, a confidence level and gaps. A single-file web page shows the result, color-codes confidence, adds the best link and runs batches.</desc>
+<rect width="900" height="430" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#1a1a1a">How it works</text>
+<text x="24" y="66" font-size="15" fill="#4a4a4a">One customer question in, one draft answer out. Everything runs on the writer's own machine.</text>
+
+<rect x="24" y="96" width="852" height="44" rx="8" fill="#f8f9fa" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="124" font-size="15" font-weight="600" fill="#1a1a1a">Input:</text>
+<text x="92" y="124" font-size="15" fill="#4a4a4a">a real customer utterance, like "where do I enter my 1099-R?"</text>
+
+<line x1="146" y1="142" x2="146" y2="166" stroke="#6b7280" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="450" y1="142" x2="450" y2="166" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+
+<rect x="24" y="170" width="260" height="190" rx="10" fill="#eef3fe" stroke="#2563eb" stroke-width="2"/>
+<text x="40" y="198" font-size="12" font-weight="600" fill="#2563eb" letter-spacing="1">LAYER 1 · PYTHON</text>
+<text x="40" y="224" font-size="18" font-weight="650" fill="#1a1a1a">Pre-filter</text>
+<text x="40" y="252" font-size="14" fill="#4a4a4a">Sorts the question by intent</text>
+<text x="40" y="274" font-size="14" fill="#4a4a4a">Pulls out IRS form numbers</text>
+<text x="40" y="296" font-size="14" fill="#4a4a4a">Routes to 1 or 2 topic groups</text>
+<text x="40" y="318" font-size="14" fill="#4a4a4a">Scores 3,684 articles</text>
+<text x="40" y="340" font-size="14" fill="#4a4a4a">Sends the top 10 to Claude</text>
+
+<line x1="286" y1="265" x2="316" y2="265" stroke="#6b7280" stroke-width="2" marker-end="url(#ah)"/>
+
+<rect x="320" y="170" width="260" height="190" rx="10" fill="#eef3fe" stroke="#2563eb" stroke-width="2"/>
+<text x="336" y="198" font-size="12" font-weight="600" fill="#2563eb" letter-spacing="1">LAYER 2 · CLAUDE CODE</text>
+<text x="336" y="224" font-size="18" font-weight="650" fill="#1a1a1a">Drafting</text>
+<text x="336" y="252" font-size="14" fill="#4a4a4a">Reads a 3,000-word system</text>
+<text x="336" y="274" font-size="14" fill="#4a4a4a">prompt based on the style guide</text>
+<text x="336" y="296" font-size="14" fill="#4a4a4a">Writes the response</text>
+<text x="336" y="318" font-size="14" fill="#4a4a4a">Cites sources with excerpts</text>
+<text x="336" y="340" font-size="14" fill="#4a4a4a">Rates confidence, notes gaps</text>
+
+<line x1="582" y1="265" x2="612" y2="265" stroke="#6b7280" stroke-width="2" marker-end="url(#ah)"/>
+
+<rect x="616" y="170" width="260" height="190" rx="10" fill="#eef3fe" stroke="#2563eb" stroke-width="2"/>
+<text x="632" y="198" font-size="12" font-weight="600" fill="#2563eb" letter-spacing="1">LAYER 3 · WEB PAGE</text>
+<text x="632" y="224" font-size="18" font-weight="650" fill="#1a1a1a">Review</text>
+<text x="632" y="252" font-size="14" fill="#4a4a4a">Color-codes confidence</text>
+<text x="632" y="274" font-size="14" fill="#4a4a4a">Adds the best source link</text>
+<text x="632" y="296" font-size="14" fill="#4a4a4a">Puts the answer in the same</text>
+<text x="632" y="318" font-size="14" fill="#4a4a4a">spot every time</text>
+<text x="632" y="340" font-size="14" fill="#4a4a4a">Batch mode with history</text>
+
+<text x="466" y="160" font-size="12" fill="#6b7280">+ the question</text>
+
+<line x1="746" y1="362" x2="746" y2="384" stroke="#6b7280" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="24" y="388" width="852" height="34" rx="8" fill="#f8f9fa" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="40" y="410" font-size="15" font-weight="600" fill="#1a1a1a">Output:</text>
+<text x="104" y="410" font-size="15" fill="#4a4a4a">a draft answer with sources, a HIGH / MEDIUM / LOW rating, and any content gaps</text>
+</svg>

@@ -43,7 +43,10 @@
 
             <section class="project-section">
                 <h2>Overview</h2>
-                <!-- IMAGE: Tool running in browser — single search mode showing utterance input, DA response with confidence badge, citation blocks -->
+                <!-- PLACEHOLDER (Unsplash, free license): swap for a screenshot of the tool in single search mode -->
+                <div class="project-hero-image">
+                    <img src="../images/stock-laptop-code.webp" alt="Laptop on a desk showing code" />
+                </div>
                 <p>TurboTax's Digital Assistant answers millions of customer questions, and someone has to write and check those answers. That work was being done by a borrowed team of tax experts, and on April 16 they were going back to their regular jobs. Nobody had a plan for what happened after that.</p>
                 <p>I built Authoring Accelerator Agent before that date. It takes real customer questions (we call them utterances), searches 3,684 articles across TurboTax help, Tax Tips, and IRS content, and writes a response that follows our conversational style guide, with sources, a confidence rating, and a note on any content gaps. The expert team needed 2 business days for 100 utterances. The tool does 100 in under 5 minutes, and about three out of four answers come back ready for a light review instead of being written from scratch.</p>
                 <p class="highlight">Customers never see this tool. It's what let the Digital Assistant content team keep working after the experts left.</p>
@@ -59,7 +62,9 @@
 
             <section class="project-section">
                 <h2 id="architecture">How It Works</h2>
-                <!-- IMAGE: Architecture diagram or annotated tool UI showing the three pipeline stages -->
+                <figure class="project-figure">
+                    <a href="../images/triple-a-architecture.svg" target="_blank" rel="noopener"><img src="../images/triple-a-architecture.svg" alt="Three layers: a Python pre-filter scores 3,684 articles and passes the top 10 to Claude Code, which drafts the response with citations, a confidence rating and gaps; a web page shows the result, color-codes confidence and adds the best link" class="project-img diagram" /></a>
+                </figure>
                 <p>The tool has three layers. The first is a Python pre-filter that runs instantly. It works out what kind of question it is (a tax question, product support, navigation, or refund status), picks out IRS form numbers like 1099-R, 1098-T, or Schedule E, routes the question to one or two topic groups, and scores every article in those groups. The top 10 move on.</p>
                 <p>The second layer is Claude Code, called from the script. It gets a system prompt I wrote, about 3,000 words of content design rules, citation formats, and Digital Assistant guidance from the Intuit Conversational Design Style Guide, along with the 10 articles and the customer's question. It returns a search log, a suggested response, citations with excerpts and links, a confidence level (HIGH, MEDIUM, or LOW), and a summary of any gaps.</p>
                 <p>The third layer is a single-file web page that shows the result. It color-codes confidence, adds the best source link to the response automatically, and has a batch mode with a progress bar and history. It also cleans up after the model: it moves the response to the same spot every time and fills in a confidence level when Claude leaves it out. I added both because prompt instructions alone weren't reliable enough.</p>
@@ -86,7 +91,9 @@
 
             <section class="project-section">
                 <h2 id="golden-dataset">Measuring Quality: The Golden Dataset</h2>
-                <!-- IMAGE: Summary table from batch mode showing utterances, confidence badges, DA responses, gap notes -->
+                <figure class="project-figure">
+                    <img src="../images/triple-a-confidence.svg" alt="Stacked bars for 768 utterances. V1: 72.0% HIGH, 24.9% MEDIUM, 3.1% LOW. V4: 55.6% HIGH, 21.0% MEDIUM, 23.4% LOW." class="project-img diagram" />
+                </figure>
                 <p>The tool includes a <code>/golden</code> command for Claude Code that runs 100 to 1,000+ utterances in parallel batches. I used it to build a 768-utterance golden dataset and tracked how the confidence results changed from version to version.</p>
 
                 <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
